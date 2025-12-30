@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoLegalityHub | Institutional Grade Education</title>
+    <!-- Google Fonts: Plus Jakarta Sans for headers, Inter for body -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Professional Palette - Deep Navy & Electric Blue */
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --secondary: #10b981;
+            --accent: #6366f1;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            
+            /* Light Theme Tokens */
+            --bg: #fcfcfd;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+            --nav-bg: rgba(252, 252, 253, 0.8);
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.05), 0 8px 10px -6px rgb(0 0 0 / 0.05);
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 24px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body.dark-mode {
+            --bg: #020617;
+            --card-bg: #0f172a;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #1e293b;
+            --nav-bg: rgba(2, 6, 23, 0.8);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.3);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            transition: background-color 0.3s ease;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.02em; }
+
+        /* Typography & Layout Refinement */
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+        
+        /* Premium Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--nav-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            height: 72px;
+            display: flex;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .nav-content {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-links { display: flex; gap: 32px; align-items: center; }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a.active { color: var(--primary); }
+
+        /* Modern Hero Section */
+        .hero {
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 16px;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 24px;
+            font-weight: 800;
+            background: linear-gradient(to bottom right, var(--text-main), #64748b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto 40px;
+        }
+
+        /* Buttons & Interactions */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid transparent;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.39);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border-color: var(--border);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            background: var(--bg);
+            border-color: var(--text-muted);
+        }
+
+        /* Cards Grid */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 32px; margin-top: 40px; }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(37, 99, 235, 0.2);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(37, 99, 235, 0.05);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            margin-bottom: 24px;
+        }
+
+        /* Status Badges */
+        .badge {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .badge-safe { background: #dcfce7; color: #166534; }
+        .badge-warn { background: #fef3c7; color: #92400e; }
+        .badge-danger { background: #fee2e2; color: #991b1b; }
+
+        /* Map & Data Visualization */
+        .map-section {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .state-path { fill: #e2e8f0; stroke: #fff; stroke-width: 2; transition: var(--transition); cursor: pointer; }
+        .state-path:hover, .state-path.selected { fill: var(--primary); opacity: 0.9; }
+
+        /* Tables */
+        .table-wrapper { overflow-x: auto; border-radius: var(--radius-md); border: 1px solid var(--border); }
+        table { width: 100%; border-collapse: collapse; text-align: left; background: var(--card-bg); }
+        th { background: #f8fafc; padding: 16px; font-weight: 600; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; border-bottom: 1px solid var(--border); }
+        td { padding: 16px; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+        tr:last-child td { border-bottom: none; }
+
+        /* Animations */
+        section { display: none; opacity: 0; }
+        section.active { display: block; animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Footers & Inputs */
+        footer { padding: 80px 0 40px; border-top: 1px solid var(--border); margin-top: 100px; }
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1); }
+
+        .risk-meter { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; margin: 20px 0; }
+        .risk-fill { height: 100%; width: 0%; transition: width 0.8s ease, background-color 0.4s; }
+
+        /* Popup Styles */
+        #signin-popup {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            animation: popupFadeIn 0.3s ease-out;
+        }
+
+        #signin-popup.active {
+            display: flex;
+        }
+
+        .popup-content {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 420px;
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+            animation: popupSlideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .popup-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .popup-logo {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+        }
+
+        .popup-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .popup-body {
+            margin-bottom: 1.5rem;
+        }
+
+        .popup-body h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-main);
+        }
+
+        .popup-body p {
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+        }
+
+        .popup-features {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .popup-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-main);
+            font-size: 0.9rem;
+        }
+
+        .popup-feature svg {
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .popup-footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-top: 1rem;
+            font-style: italic;
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .popup-close:hover {
+            background: var(--bg);
+            color: var(--text-main);
+        }
+
+        @keyframes popupFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes popupSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+            .grid { grid-template-columns: 1fr; }
+            .popup-content {
+                padding: 1.5rem;
+                margin: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sign-in Popup -->
+    <div id="signin-popup">
+        <div class="popup-content" onclick="event.stopPropagation()">
+            <button class="popup-close" onclick="closeSigninPopup()">×</button>
+            <div class="popup-header">
+                <div class="popup-logo">C</div>
+                <div class="popup-title">CryptoLegalityHub</div>
+            </div>
+            <div class="popup-body">
+                <h3>Access Institutional Intelligence</h3>
+                <p>Join our community of experts to get real-time regulatory updates, risk assessments, and exclusive market intelligence.</p>
+                
+                <div class="popup-features">
+                    <div class="popup-feature">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 6L9 17l-5-5"></path>
+                        </svg>
+                        Real-time Regulatory Alerts
+                    </div>
+                    <div class="popup-feature">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 6L9 17l-5-5"></path>
+                        </svg>
+                        Institutional Risk Analysis
+                    </div>
+                    <div class="popup-feature">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 6L9 17l-5-5"></path>
+                        </svg>
+                        Expert Community Access
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" style="width: 100%; margin-bottom: 1rem;" onclick="redirectToSignin()">
+                    Sign In to Your Account
+                </button>
+                
+                <button class="btn btn-outline" style="width: 100%;" onclick="closeSigninPopup()">
+                    Continue as Guest
+                </button>
+            </div>
+            <div class="popup-footer">
+                Click anywhere on this popup to access sign in
+            </div>
+        </div>
+    </div>
+
+    <nav>
+        <div class="container">
+            <div class="nav-content">
+                <a href="#" class="nav-logo" onclick="showPage('home')">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    LegalityHub
+                </a>
+                <div class="nav-links">
+                    <a onclick="showPage('legality')" id="nav-legality">Regulations</a>
+                    <a onclick="showPage('bills')" id="nav-bills">Payments</a>
+                    <a onclick="showPage('stablecoins')" id="nav-stablecoins">Stablecoins</a>
+                    <a onclick="showPage('fraud')" id="nav-fraud">Security</a>
+                    <button class="btn btn-outline" style="padding: 8px 16px; font-size: 0.85rem;" onclick="toggleTheme()">Theme</button>
+                    <a onclick="showPage('signin')" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.9rem;">Sign In</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- HOME -->
+        <section id="home" class="active">
+            <div class="hero">
+                <div class="hero-badge">Updated for Q4 2024</div>
+                <h1>Navigate the Digital<br>Asset Frontier</h1>
+                <p>An institutional-grade knowledge base designed to help you understand regulations, mitigate risk, and utilize crypto safely.</p>
+                <div style="display: flex; justify-content: center; gap: 16px;">
+                    <button class="btn btn-primary" onclick="showPage('legality')">State Compliance Tracker</button>
+                    <button class="btn btn-outline" onclick="showPage('fraud')">Threat Awareness</button>
+                </div>
+            </div>
+            
+            <div class="grid">
+                <div class="card">
+                    <div class="card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg></div>
+                    <h3>Regulatory Intelligence</h3>
+                    <p>Get real-time updates on US State and Federal crypto legislation. From NY BitLicenses to WY DAO laws.</p>
+                    <a onclick="showPage('legality')" style="margin-top: 20px; display: inline-block; color: var(--primary); font-weight: 600; text-decoration: none; cursor: pointer;">Explore Regulations →</a>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg></div>
+                    <h3>Bridge to Fiat</h3>
+                    <p>Learn how to pay real-world expenses like mortgages and utilities using audited stablecoin protocols.</p>
+                    <a onclick="showPage('bills')" style="margin-top: 20px; display: inline-block; color: var(--primary); font-weight: 600; text-decoration: none; cursor: pointer;">Payment Guide →</a>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+                    <h3>Anti-Fraud Protocol</h3>
+                    <p>Identify sophisticated social engineering and smart contract vulnerabilities before they impact your assets.</p>
+                    <a onclick="showPage('fraud')" style="margin-top: 20px; display: inline-block; color: var(--primary); font-weight: 600; text-decoration: none; cursor: pointer;">Security Training →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- LEGALITY -->
+        <section id="legality">
+            <div style="margin-top: 60px;">
+                <h2 style="font-size: 2.5rem; margin-bottom: 16px;">Regulatory Landscape</h2>
+                <p style="color: var(--text-muted); font-size: 1.1rem; max-width: 800px; margin-bottom: 48px;">State-by-state analysis of cryptocurrency legislation, compliance requirements, and tax implications.</p>
+                
+                <div class="map-section">
+                    <div style="display: flex; flex-wrap: wrap; gap: 40px;">
+                        <div style="flex: 1; min-width: 300px;">
+                            <svg viewBox="0 0 959 593" style="width: 100%; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.05))">
+                                <path id="NY" class="state-path" d="M800 150 L850 150 L850 200 L800 200 Z" onclick="setDetails('NY')"></path>
+                                <path id="TX" class="state-path" d="M350 400 L500 400 L500 550 L350 550 Z" onclick="setDetails('TX')"></path>
+                                <path id="WY" class="state-path" d="M250 150 L350 150 L350 250 L250 250 Z" onclick="setDetails('WY')"></path>
+                                <path id="CA" class="state-path" d="M50 200 L100 200 L100 400 L50 400 Z" onclick="setDetails('CA')"></path>
+                                <text x="815" y="180" font-size="14" font-weight="bold" fill="#475569">NY</text>
+                                <text x="410" y="480" font-size="14" font-weight="bold" fill="#475569">TX</text>
+                                <text x="280" y="210" font-size="14" font-weight="bold" fill="#475569">WY</text>
+                                <text x="65" y="300" font-size="14" font-weight="bold" fill="#475569">CA</text>
+                            </svg>
+                        </div>
+                        <div style="flex: 1; min-width: 300px; display: flex; flex-direction: column; justify-content: center;" id="state-detail-card">
+                            <div class="card" style="border-left: 4px solid var(--primary);">
+                                <h3 id="st-name" style="margin-bottom: 12px;">Select a State</h3>
+                                <div id="st-badge-container"></div>
+                                <p id="st-desc" style="color: var(--text-muted); margin-top: 16px;">Interact with the map to view specific legal frameworks, tax exemptions, and licensing status.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>State Entity</th><th>Licensing Model</th><th>DAO Legal Status</th><th>State Capital Gains</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>New York</td><td><span class="badge badge-danger">BitLicense</span></td><td>Not Recognized</td><td>Varies (High)</td></tr>
+                                <tr><td>Wyoming</td><td>Exempt</td><td><span class="badge badge-safe">Recognized</span></td><td>0% (State)</td></tr>
+                                <tr><td>Texas</td><td>Money Services</td><td>Reviewing</td><td>0% (State)</td></tr>
+                                <tr><td>California</td><td><span class="badge badge-warn">DFPI Oversight</span></td><td>Under Discussion</td><td>Standard Income</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BILLS -->
+        <section id="bills">
+            <div style="margin-top: 60px;">
+                <h2 style="font-size: 2.5rem; margin-bottom: 16px;">Seamless Bill Settlement</h2>
+                <p style="color: var(--text-muted); font-size: 1.1rem; max-width: 800px; margin-bottom: 48px;">How to safely bridge your digital liquidity into real-world obligations using non-custodial and custodial gateways.</p>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h4 style="margin-bottom: 20px;">1. Verification & KYC</h4>
+                        <p style="font-size: 0.95rem; color: var(--text-muted);">Institutional gateways require proof of identity to comply with AML (Anti-Money Laundering) statutes. Ensure you use services with SOC2 Type II compliance.</p>
+                    </div>
+                    <div class="card">
+                        <h4 style="margin-bottom: 20px;">2. Direct Rail Integration</h4>
+                        <p style="font-size: 0.95rem; color: var(--text-muted);">Link your utility or mortgage account numbers directly to the payment bridge. The bridge converts your stablecoins to USD and settles via ACH or Wire.</p>
+                    </div>
+                    <div class="card" style="background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);">
+                        <h4 style="margin-bottom: 20px;">Liquidity Calculator</h4>
+                        <input type="number" id="billAmt" placeholder="Amount to Pay ($)" style="margin-bottom: 12px;">
+                        <select id="coinSel" style="margin-bottom: 20px;">
+                            <option value="98500">Bitcoin (BTC) @ $98.5k</option>
+                            <option value="1">USDC Stablecoin</option>
+                            <option value="3600">Ethereum (ETH) @ $3.6k</option>
+                        </select>
+                        <button class="btn btn-primary" style="width: 100%;" onclick="runSim()">Estimate Conversion</button>
+                        <div id="simRes" style="margin-top: 20px; font-size: 1.1rem; color: var(--primary); text-align: center;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STABLECOINS -->
+        <section id="stablecoins">
+            <div style="margin-top: 60px;">
+                <h2 style="font-size: 2.5rem; margin-bottom: 16px;">Reserve Analysis</h2>
+                <p style="color: var(--text-muted); font-size: 1.1rem; max-width: 800px; margin-bottom: 48px;">Not all stablecoins are created equal. We analyze asset backing, audit frequency, and issuer domicile.</p>
+                
+                <div class="grid">
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+                            <h3>USDC</h3>
+                            <span class="badge badge-safe">A+ Rating</span>
+                        </div>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;">Regulated US entity (Circle). Monthly attestations by Deloitte. Reserves held in cash and short-term US treasuries.</p>
+                        <ul style="list-style: none; font-size: 0.85rem; border-top: 1px solid var(--border); padding-top: 16px;">
+                            <li>• Domicile: USA</li>
+                            <li>• Backing: 100% Fiat/Treasuries</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+                            <h3>USDT</h3>
+                            <span class="badge badge-warn">B Rating</span>
+                        </div>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;">High liquidity but opaque reserve history. Issued by Tether Ltd. Significant commercial paper exposure previously.</p>
+                        <ul style="list-style: none; font-size: 0.85rem; border-top: 1px solid var(--border); padding-top: 16px;">
+                            <li>• Domicile: British Virgin Islands</li>
+                            <li>• Backing: Mixed Assets</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+                            <h3>DAI</h3>
+                            <span class="badge badge-safe">A Rating</span>
+                        </div>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;">Decentralized, over-collateralized by MakerDAO. Transparency is hard-coded into the Ethereum blockchain.</p>
+                        <ul style="list-style: none; font-size: 0.85rem; border-top: 1px solid var(--border); padding-top: 16px;">
+                            <li>• Domicile: Decentralized</li>
+                            <li>• Backing: Over-collateralized Crypto</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FRAUD -->
+        <section id="fraud">
+            <div style="margin-top: 60px;">
+                <h2 style="font-size: 2.5rem; margin-bottom: 16px;">Threat Assessment</h2>
+                <div class="grid">
+                    <div class="card" style="grid-column: span 1.5;">
+                        <h3>Vulnerability Diagnostic</h3>
+                        <p style="margin-bottom: 24px;">Our proprietary risk engine helps identify potential social engineering patterns common in "Pig Butchering" scams.</p>
+                        <div style="background: var(--bg); padding: 24px; border-radius: var(--radius-md);">
+                            <p style="font-weight: 500; margin-bottom: 16px;">Scenario: A person from a social platform suggests a "guaranteed" investment on a specialized exchange. Are they asking you to use a custom app download?</p>
+                            <div style="display: flex; gap: 12px;">
+                                <button class="btn btn-primary" style="background: var(--danger);" onclick="setRisk(95)">Yes, Custom App</button>
+                                <button class="btn btn-outline" onclick="setRisk(5)">No, Public Exchange</button>
+                            </div>
+                            <div class="risk-meter">
+                                <div id="riskBar" class="risk-fill"></div>
+                            </div>
+                            <p id="riskTxt" style="font-weight: 600; text-align: center; height: 24px;"></p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Critical Red Flags</h3>
+                        <ul style="list-style: none; display: flex; flex-direction: column; gap: 16px;">
+                            <li style="display:flex; gap: 12px;"><span style="color: var(--danger)">⚠️</span> Guaranteed high returns</li>
+                            <li style="display:flex; gap: 12px;"><span style="color: var(--danger)">⚠️</span> Urgency or "Exclusive" info</li>
+                            <li style="display:flex; gap: 12px;"><span style="color: var(--danger)">⚠️</span> Request for remote access (AnyDesk)</li>
+                            <li style="display:flex; gap: 12px;"><span style="color: var(--danger)">⚠️</span> Payment via "Gas Fee" to withdraw</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SIGN IN / AUTH -->
+        <section id="signin">
+            <div style="max-width: 480px; margin: 100px auto 0;">
+                <div class="card">
+                    <h2 style="text-align: center; margin-bottom: 8px;">Institutional Portal</h2>
+                    <p style="text-align: center; color: var(--text-muted); margin-bottom: 32px;">Access personalized regulatory alerts</p>
+                    <form onsubmit="alert('Demo Login Successful'); showPage('home'); return false;">
+                        <div style="margin-bottom: 20px;">
+                            <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; display: block;">Email Address</label>
+                            <input type="email" placeholder="name@company.com" required>
+                        </div>
+                        <div style="margin-bottom: 32px;">
+                            <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; display: block;">Password</label>
+                            <input type="password" placeholder="••••••••" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Authorize Session</button>
+                        <p style="text-align: center; margin-top: 24px; font-size: 0.9rem; color: var(--text-muted);">
+                            Don't have an account? <a href="#" style="color: var(--primary); font-weight: 600; text-decoration: none;">Register Interest</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; border-bottom: 1px solid var(--border); padding-bottom: 40px;">
+                <div style="max-width: 300px;">
+                    <a href="#" class="nav-logo" style="margin-bottom: 24px;">LegalityHub</a>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;">Empowering global citizens with verified regulatory data and financial security protocols.</p>
+                </div>
+                <div style="display: flex; gap: 80px;">
+                    <div>
+                        <h4 style="margin-bottom: 20px; font-size: 0.9rem; text-transform: uppercase; color: var(--text-muted);">Intelligence</h4>
+                        <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 0.95rem;">
+                            <li><a onclick="showPage('legality')" style="cursor: pointer; color: var(--text-muted);">State Laws</a></li>
+                            <li><a onclick="showPage('stablecoins')" style="cursor: pointer; color: var(--text-muted);">Reserve Audits</a></li>
+                            <li><a href="#" style="color: var(--text-muted); text-decoration: none;">Global Index</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="margin-bottom: 20px; font-size: 0.9rem; text-transform: uppercase; color: var(--text-muted);">Platform</h4>
+                        <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 0.95rem;">
+                            <li><a href="#" style="color: var(--text-muted); text-decoration: none;">About</a></li>
+                            <li><a href="#" style="color: var(--text-muted); text-decoration: none;">Legal Disclaimer</a></li>
+                            <li><a href="#" style="color: var(--text-muted); text-decoration: none;">Contact Support</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top: 40px; display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: var(--text-muted);">
+                <p>© 2024 LegalityHub Intelligence. All rights reserved.</p>
+                <div style="display: flex; gap: 24px;">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Router System
+        function showPage(pageId) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            
+            const targetPage = document.getElementById(pageId);
+            if(targetPage) {
+                targetPage.classList.add('active');
+                const navLink = document.getElementById('nav-' + pageId);
+                if(navLink) navLink.classList.add('active');
+            }
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // Theme Management
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        }
+
+        // Regulatory Data Engine
+        const states = {
+            'NY': { name: 'New York (Restricted)', status: 'High Vigilance', badge: 'badge-danger', desc: 'Operating under the DFS BitLicense framework. Strict capital reserve requirements and limited token approval list.' },
+            'TX': { name: 'Texas (Friendly)', status: 'Growth', badge: 'badge-safe', desc: 'Allows state banks to custody digital assets. No state income tax on capital gains.' },
+            'WY': { name: 'Wyoming (Leader)', status: 'Advanced', badge: 'badge-safe', desc: 'Pioneer in DAO recognition. Special Purpose Depository Institution (SPDI) charters allow crypto-native banking.' },
+            'CA': { name: 'California (Neutral)', status: 'Evolving', badge: 'badge-warn', desc: 'Digital Financial Assets Law passed recently. New licensing requirements coming into effect 2025.' }
+        };
+
+        function setDetails(id) {
+            const data = states[id];
+            // Clear previous selection highlight
+            document.querySelectorAll('.state-path').forEach(p => p.classList.remove('selected'));
+            document.getElementById(id).classList.add('selected');
+
+            document.getElementById('st-name').innerText = data.name;
+            document.getElementById('st-badge-container').innerHTML = `<span class="badge ${data.badge}">${data.status}</span>`;
+            document.getElementById('st-desc').innerText = data.desc;
+        }
+
+        // Financial Simulator Logic
+        function runSim() {
+            const usd = parseFloat(document.getElementById('billAmt').value);
+            const rate = parseFloat(document.getElementById('coinSel').value);
+            const label = document.getElementById('coinSel').selectedOptions[0].text.split(' ')[0];
+            
+            if(!usd || usd <= 0) {
+                document.getElementById('simRes').innerText = "Please enter valid amount";
+                return;
+            }
+
+            const result = (usd / rate).toFixed(6);
+            document.getElementById('simRes').innerHTML = `<span style="font-weight: 400; font-size: 0.9rem; color: var(--text-muted);">Settlement Value:</span><br>${result} ${label}`;
+        }
+
+        // Risk Engine Logic
+        function setRisk(val) {
+            const bar = document.getElementById('riskBar');
+            const txt = document.getElementById('riskTxt');
+            bar.style.width = val + '%';
+            
+            if(val > 80) {
+                bar.style.backgroundColor = 'var(--danger)';
+                txt.innerText = 'CRITICAL: High Fraud Correlation Detected';
+                txt.style.color = 'var(--danger)';
+            } else {
+                bar.style.backgroundColor = 'var(--secondary)';
+                txt.innerText = 'STABLE: No immediate red flags detected';
+                txt.style.color = 'var(--secondary)';
+            }
+        }
+
+        // Popup Functionality
+        function showSigninPopup() {
+            if (!sessionStorage.getItem('signinPopupShown')) {
+                setTimeout(() => {
+                    document.getElementById('signin-popup').classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }, 5000); // 5 seconds delay
+            }
+        }
+
+        function closeSigninPopup() {
+            document.getElementById('signin-popup').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            sessionStorage.setItem('signinPopupShown', 'true');
+        }
+
+        function redirectToSignin() {
+            showPage('signin');
+            closeSigninPopup();
+        }
+
+        // Add click handler for popup overlay
+        document.getElementById('signin-popup').addEventListener('click', function(e) {
+            if (e.target === this || !e.target.closest('.popup-content')) {
+                redirectToSignin();
+            }
+        });
+
+        // Initialize theme on load
+        if(localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+        }
+
+        // Initialize the popup
+        showSigninPopup();
+
+    </script>
+</body>
+</html>
